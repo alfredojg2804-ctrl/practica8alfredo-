@@ -53,7 +53,7 @@
             />
 
             <div class="col-12">
-                <button class="btn btn-primary" type="submit">Guardar Producto</button>
+                <button id="submitBtn" class="btn btn-primary" type="submit">Guardar Producto</button>
                 <a href="{{ route('products.index') }}" class="btn btn-secondary ms-2">Cancelar</a>
             </div>
         </form>
@@ -66,24 +66,46 @@
 
     @section('js')
         <script>
-            // Validación de formulario Bootstrap
+            // Prevenir doble clic en el botón de guardar
             (function() {
                 'use strict';
 
-                // Obtener todos los formularios que requieren validación
-                var forms = document.querySelectorAll('.needs-validation');
+                const form = document.querySelector('.needs-validation');
+                const submitBtn = document.getElementById('submitBtn');
+                let isSubmitting = false;
+                const originalBtnText = submitBtn.innerHTML;
 
-                // Iterar y prevenir envío si hay campos inválidos
-                Array.prototype.slice.call(forms).forEach(function(form) {
-                    form.addEventListener('submit', function(event) {
-                        if (!form.checkValidity()) {
-                            event.preventDefault();
-                            event.stopPropagation();
-                        }
+                form.addEventListener('submit', function(event) {
+                    // Si ya se está enviando, prevenir
+                    if (isSubmitting) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        return false;
+                    }
 
-                        form.classList.add('was-validated')
-                    }, false)
-                })
+                    // Si la validación falla, no marcar como enviando
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                        form.classList.add('was-validated');
+                        return false;
+                    }
+
+                    // Marcar como enviando y deshabilitar botón
+                    isSubmitting = true;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Guardando...';
+                    
+                    form.classList.add('was-validated');
+                });
+
+                // Re-habilitar el botón si hay errores de validación del servidor
+                // (esto ocurre cuando la página se recarga con errores)
+                @if($errors->any())
+                    isSubmitting = false;
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = originalBtnText;
+                @endif
             })()
             // @if (session()->has('errors'))
             //     @foreach (session('errors')->all() as $error)
