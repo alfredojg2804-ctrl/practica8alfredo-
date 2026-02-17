@@ -287,6 +287,16 @@ class ProductController extends Controller
     }
 
     /**
+     * Mostrar productos en la página welcome con paginación
+     */
+    public function welcome(Request $request)
+    {
+        $products = Product::paginate(20); // 20 productos por página (4x5)
+
+        return view('welcome', compact('products'));
+    }
+
+    /**
      * Descargar imagen de producto
      */
     public function downloadImage(Product $product)
