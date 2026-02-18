@@ -1,28 +1,153 @@
 @extends('layouts.app')
 
-
-
 @section('content')
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-header">{{ __('Dashboard') }}</div>
+<style>
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+        padding: 2rem 0;
+    }
 
-                <div class="card-body">
-                    @if (session('status'))
-                        <div class="alert alert-success" role="alert">
-                            {{ session('status') }}
-                        </div>
-                    @endif
+    @media (max-width: 1200px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 900px) { .product-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .product-grid { grid-template-columns: 1fr; } }
 
-                    <h4>¡Hola, {{ Auth::user()->name }} !</h4>
+    .product-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 1.25rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
 
-                    Aquí se muestra el contenido protegido para usuarios autenticados.
-                    
-                </div>
-            </div>
+    .product-card:hover {
+        transform: translateY(-8px);
+        border-color: #10b981;
+        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1);
+    }
+
+    .image-wrapper {
+        width: 100%;
+        height: 200px;
+        background: #f1f5f9;
+        position: relative;
+    }
+
+    .product-img { width: 100%; height: 100%; object-fit: cover; }
+
+    .info-section { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
+
+    .price-tag { color: #10b981; font-size: 1.25rem; font-weight: 800; }
+
+    .btn-buy {
+        background: #10b981;
+        color: #fff;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        font-weight: 700;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        transition: all 0.2s;
+    }
+
+    .btn-buy:hover { background: #059669; }
+
+    .search-container { max-width: 600px; margin: 0 auto 2rem; position: relative; }
+
+    .search-input {
+        width: 100%;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 9999px;
+        padding: 0.75rem 1.25rem 0.75rem 3rem;
+        color: #1e293b;
+        outline: none;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .search-input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+
+    .search-icon {
+        position: absolute;
+        left: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    .pagination-wrapper { display: flex; justify-content: center; margin-top: 2rem; }
+    
+    .pagination a, .pagination span {
+        padding: 0.5rem 0.75rem;
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        color: #1e293b;
+        border-radius: 0.375rem;
+        text-decoration: none;
+    }
+
+    .pagination .active span { background: #10b981; border-color: #10b981; color: #fff; }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-md-11">
+        <div class="text-center mb-6">
+            <h2 class="text-3xl font-bold text-slate-800">Panel de Productos</h2>
+            <p class="text-slate-500">Bienvenido {{ Auth::user()->name }}, gestiona y explora tus productos</p>
         </div>
+
+        <form action="{{ route('home') }}" method="GET" class="search-container">
+            <div class="relative">
+                <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Buscar productos..." class="search-input">
+            </div>
+        </form>
+
+        @if($products->count() === 0)
+            <div class="text-center py-16 bg-white border border-dashed border-slate-300 rounded-3xl">
+                <p class="text-slate-500">
+                    @if(request('search'))
+                        No se encontraron productos para "{{ request('search') }}".
+                    @else
+                        No hay productos disponibles.
+                    @endif
+                </p>
+                <a href="{{ route('home') }}" class="text-emerald-600 hover:underline mt-2 inline-block">Mostrar todos</a>
+            </div>
+        @else
+            <div class="product-grid">
+                @foreach($products as $product)
+                    <div class="product-card">
+                        <div class="image-wrapper">
+                            @if($product->image)
+                                <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="product-img">
+                            @else
+                                <div class="flex items-center justify-center h-full text-slate-400 text-xs">SIN IMAGEN</div>
+                            @endif
+                        </div>
+                        <div class="info-section">
+                            <h3 class="font-bold text-slate-800 mb-1">{{ $product->name }}</h3>
+                            <p class="text-slate-500 text-xs mb-4 line-clamp-2">{{ $product->description }}</p>
+                            <div class="mt-auto flex items-center justify-between">
+                                <span class="price-tag">${{ number_format($product->price, 2) }}</span>
+                                <button class="btn-buy">Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+            <div class="pagination-wrapper">
+                {{ $products->links('custom-pagination.custom') }}
+            </div>
+        @endif
     </div>
 </div>
 @endsection
