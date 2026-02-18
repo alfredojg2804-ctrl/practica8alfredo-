@@ -102,25 +102,40 @@
             <p class="text-slate-500">Explora lo mejor de nuestra tienda</p>
         </div>
 
-        <form action="{{ route('welcome') }}" method="GET" class="search-container">
+        <form action="{{ route('welcome') }}" method="GET" class="search-container mb-4">
             <div class="relative">
                 <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
-                <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Buscar productos..." class="search-input">
+                <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar productos..." class="search-input">
             </div>
         </form>
 
+        @if(request('search'))
+            <div class="flex justify-center mb-6">
+                <div class="bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-full flex items-center gap-3 shadow-sm">
+                    <span class="text-sm text-emerald-800">
+                        Resultados para "<span class="font-bold">{{ request('search') }}</span>" 
+                        @if($products->total() > 0)
+                            ({{ $products->total() }})
+                        @endif
+                    </span>
+                    <a href="{{ route('welcome') }}" class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-md hover:bg-emerald-700 transition no-underline">
+                        Limpiar búsqueda
+                    </a>
+                </div>
+            </div>
+        @endif
+
         @if($products->count() === 0)
-            <div class="text-center py-16 bg-white border border-dashed border-slate-300 rounded-3xl">
-                <p class="text-slate-500">
-                    @if(request('search'))
-                        No se encontraron productos para "{{ request('search') }}".
-                    @else
-                        No hay productos disponibles por ahora.
-                    @endif
-                </p>
-                <a href="{{ route('welcome') }}" class="text-emerald-600 hover:underline mt-2 inline-block">Mostrar todos</a>
+            <div class="text-center py-20 bg-white border border-dashed border-slate-300 rounded-3xl mt-4">
+                <div class="mb-4">
+                    <svg class="mx-auto h-12 w-12 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h3 class="text-lg font-medium text-slate-900">No se encontraron productos</h3>
+                <p class="text-slate-500 mt-1">Intenta con otro término de búsqueda o explora todos nuestros productos.</p>
             </div>
         @else
             <div class="product-grid">
