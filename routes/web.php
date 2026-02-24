@@ -13,6 +13,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CompanyController;
 
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\CartController;
 
 Route::get("/", [ProductController::class, "welcome"])->name("welcome");
 
@@ -52,6 +53,12 @@ Route::post("password/confirm", [ConfirmPasswordController::class , "confirm"]);
 
 Route::middleware(["auth", "security:auth"])->group(function () {
     Route::get("/home", [HomeController::class , "index"])->name("home");
+
+    // Rutas del carrito
+    Route::get('cart', [CartController::class, 'index'])->name('cart.index');
+    Route::post('cart/add/{productId}', [CartController::class, 'add'])->name('cart.add');
+    Route::patch('cart/update/{productId}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('cart/remove/{productId}', [CartController::class, 'remove'])->name('cart.remove');
 
     // Rutas de productos
     Route::resource("products", ProductController::class)->except([

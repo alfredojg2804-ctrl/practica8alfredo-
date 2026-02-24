@@ -17,7 +17,7 @@
         background: #ffffff;
         border: 1px solid #e2e8f0;
         border-radius: 1.25rem;
-        overflow: hidden;
+        overflow: visible;
         display: flex;
         flex-direction: column;
         height: 100%;
@@ -36,6 +36,8 @@
         height: 200px;
         background: #f1f5f9;
         position: relative;
+        overflow: hidden;
+        border-radius: 1.25rem 1.25rem 0 0;
     }
 
     .product-img { width: 100%; height: 100%; object-fit: cover; }
@@ -93,6 +95,35 @@
     }
 
     .pagination .active span { background: #10b981; border-color: #10b981; color: #fff; }
+
+    /* Cart button on product card */
+    .btn-cart {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: rgba(255,255,255,0.92);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        transition: all 0.2s ease;
+        color: #059669;
+        z-index: 10;
+    }
+    .btn-cart:hover {
+        background: #10b981;
+        color: #fff;
+        transform: scale(1.1);
+    }
+    .btn-cart.added {
+        background: #10b981;
+        color: #fff;
+    }
 </style>
 
 <div class="row justify-content-center">
@@ -147,6 +178,17 @@
                             @else
                                 <div class="flex items-center justify-center h-full text-slate-400 text-xs">SIN IMAGEN</div>
                             @endif
+                            {{-- Cart button --}}
+                            <button
+                                class="btn-cart"
+                                data-product-id="{{ $product->id }}"
+                                data-add-url="{{ route('cart.add', $product->id) }}"
+                                title="Agregar al carrito"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-9H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                </svg>
+                            </button>
                         </div>
                         <div class="info-section">
                             <h3 class="font-bold text-slate-800 mb-1">{{ $product->name }}</h3>
@@ -165,4 +207,6 @@
         @endif
     </div>
 </div>
+
+
 @endsection

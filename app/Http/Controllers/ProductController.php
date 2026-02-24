@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Services\FileService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
+use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
 {
@@ -139,5 +140,72 @@ class ProductController extends Controller
             ->withQueryString();
 
         return view('welcome', compact('products', 'search'));
+    }
+
+    /**
+     * DataTables AJAX method
+     */
+    public function dataTable(Request $request)
+    {
+        $request->validate([
+            "draw" => "integer",
+            "start" => "integer|min:0",
+            "length" => "integer|min:1|max:100",
+            "search.value" => "nullable|string|max:255",
+        ]);
+
+        $query = Product::query();
+
+        $search = $request->input("search.value");
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where("name", "like", "%{$search}%")
+                    ->orWhere("description", "like", "%{$search}%");
+            });
+        }
+
+        $totalRecords = Product::count();
+        $recordsFiltered = $query->count();
+
+        // Ordenamiento
+        $columns = ["id", "name", "description", "price", "id"]; // Mismo orden que en la vista
+        $orderColumnIndex = $request->input("order.0.column", 0);
+        $orderDir = $request->input("order.0.dir", "desc");
+        $query->orderBy($columns[$orderColumnIndex] ?? "id", $orderDir);
+
+        $start = $request->input("start", 0);
+        $length = $request->input("length", 10);
+        $products = $query->skip($start)->take($length)->get();
+
+        $data = $products->map(function ($product) {
+            $imageHtml = "";
+            if ($product->image && Storage::disk("public")->exists($product->image)) {
+                $imageHtml = '<img src="' . asset("storage/" . $product->image) . '" class="img-thumbnail" style="width: 50px; height: 50px; object-fit: cover;">';
+            } else {
+                $imageHtml = '<div class="bg-light d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;"><i class="bi bi-image text-muted"></i></div>';
+            }
+
+            return [
+                "image" => $imageHtml,
+                "name" => $product->name,
+                "description" => $product->description,
+                "price" => '$' . number_format($product->price, 2),
+                "actions" => '
+                    <button class="btn btn-primary btn-sm" onclick="execute(\'/products/' . $product->id . '/edit\')">
+                        <i class="bi bi-pencil"></i> <span class="d-none d-sm-inline">Edit</span>
+                    </button>
+                    <button class="btn btn-danger btn-sm" onclick="deleteRecord(\'/products/' . $product->id . '\')">
+                        <i class="bi bi-trash"></i> <span class="d-none d-sm-inline">Delete</span>
+                    </button>
+                ',
+            ];
+        });
+
+        return response()->json([
+            "draw" => (int) $request->input("draw"),
+            "recordsTotal" => $totalRecords,
+            "recordsFiltered" => $recordsFiltered,
+            "data" => $data,
+        ]);
     }
 }
