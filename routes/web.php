@@ -14,6 +14,7 @@ use App\Http\Controllers\CompanyController;
 
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\PaymentController;
 
 Route::get("/", [ProductController::class, "welcome"])->name("welcome");
 
@@ -59,6 +60,17 @@ Route::middleware(["auth", "security:auth"])->group(function () {
     Route::post('cart/add/{productId}', [CartController::class, 'add'])->name('cart.add');
     Route::patch('cart/update/{productId}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('cart/remove/{productId}', [CartController::class, 'remove'])->name('cart.remove');
+
+    // Rutas de checkout y pagos
+    Route::get('checkout', [PaymentController::class, 'showCheckout'])->name('payments.checkout');
+    Route::post('checkout', [PaymentController::class, 'process'])->name('payments.process');
+    Route::get('checkout/success/{payment}', [PaymentController::class, 'success'])->name('payments.success');
+    Route::get('checkout/cancel/{payment}', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    Route::get('checkout/paypal/return/{payment}', [PaymentController::class, 'paypalReturn'])->name('payments.paypal.return');
+    Route::get('checkout/receipt/{payment}', [PaymentController::class, 'receipt'])->name('payments.receipt');
+    Route::get('checkout/receipt/{payment}/pdf', [PaymentController::class, 'receiptPdf'])->name('payments.receipt.pdf');
+    Route::get('checkout/receipt/{payment}/print-escpos', [PaymentController::class, 'receiptEscpos'])->name('payments.receipt.escpos');
+    Route::get('history', [PaymentController::class, 'history'])->name('payments.history');
 
     // Rutas de productos
     Route::resource("products", ProductController::class)->except([

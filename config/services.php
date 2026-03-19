@@ -35,4 +35,26 @@ return [
         ],
     ],
 
+    'stripe' => [
+        'secret' => env('STRIPE_SECRET'),
+        'currency' => env('PAYMENT_CURRENCY', 'usd'),
+    ],
+
+    'paypal' => [
+        'client_id' => env('PAYPAL_CLIENT_ID'),
+        'secret' => env('PAYPAL_SECRET'),
+        'mode' => env('PAYPAL_MODE', 'sandbox'),
+        'currency' => env('PAYMENT_CURRENCY', 'USD'),
+    ],
+
+    'escpos' => [
+        'connector' => env('ESCPOS_CONNECTOR', 'windows'),
+        'host' => env('ESCPOS_HOST'),
+        'port' => (int) env('ESCPOS_PORT', 9100),
+        'printer' => env('ESCPOS_PRINTER', 'POS-58-Series'),
+        'file' => env('ESCPOS_FILE'),
+        'width' => (int) env('ESCPOS_WIDTH', 80),
+        'profile' => env('ESCPOS_PROFILE', 'simple'),
+    ],
+
 ];

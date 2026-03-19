@@ -442,7 +442,15 @@
         <div class="cart-overlay" id="cart-overlay"></div>
         <div class="cart-sidebar" id="cart-sidebar">
             <div class="cart-sidebar-header">
-                <h2>Tu Carrito</h2>
+                <div class="flex flex-col">
+                    <h2 class="text-xl font-extrabold text-slate-800">Tu Carrito</h2>
+                    <a href="{{ route('payments.history') }}" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1 mt-1 transition no-underline">
+                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        Ver historial de compras
+                    </a>
+                </div>
                 <button class="close-cart" id="close-cart">&times;</button>
             </div>
             <div class="cart-items-list" id="cart-items-container">
@@ -454,7 +462,7 @@
                     <span class="cart-total-label">Subtotal</span>
                     <span class="cart-total-value" id="cart-total-price-sidebar">$0.00</span>
                 </div>
-                <a href="#" class="checkout-btn">Finalizar Compra</a>
+                <a href="{{ route('payments.checkout') }}" class="checkout-btn">Finalizar Compra</a>
             </div>
         </div>
         @endauth
