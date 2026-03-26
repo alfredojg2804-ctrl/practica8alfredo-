@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Miriam's Page</title>
+    <title>Alfredo's Page</title>
 
     <!-- Fonts -->
     <link rel="dns-prefetch" href="//fonts.bunny.net">
@@ -34,7 +34,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            height: 72px; /* Aumentado ligeramente para acomodar el buscador */
+            gap: 1.5rem;
         }
 
         /* Brand */
@@ -45,15 +46,84 @@
             text-decoration: none;
             font-size: 1.4rem;
             font-weight: 800;
-            color: #059669;
+            color: #4f46e5;
+            flex-shrink: 0;
         }
-        .app-brand:hover { color: #047857; text-decoration: none; }
+        .app-brand:hover { color: #4338ca; text-decoration: none; }
+
+        /* BUSCADOR HEADER */
+        .header-search-wrap {
+            flex-grow: 1;
+            max-width: 450px; /* Aproximadamente 1/3 del header */
+            position: relative;
+        }
+        .header-search-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            padding: 0.55rem 1.25rem 0.55rem 2.75rem;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .header-search-input:focus {
+            background: #ffffff;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+        .header-search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
 
         /* Right section — siempre visible */
         .navbar-right {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* Enlaces de navegación */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-right: 0.5rem;
+        }
+        .nav-link-item {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-link-item:hover { color: #4f46e5; }
+
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .app-navbar .container-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 0.75rem 1rem;
+                gap: 0.75rem;
+            }
+            .header-search-wrap {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+            }
         }
 
         /* Guests: Login / Register */
@@ -66,10 +136,10 @@
             transition: color 0.2s;
             font-size: 0.95rem;
         }
-        .btn-login:hover { color: #059669; text-decoration: none; }
+        .btn-login:hover { color: #4f46e5; text-decoration: none; }
 
         .btn-register {
-            background: #10b981;
+            background: #6366f1;
             color: #ffffff;
             font-weight: 700;
             text-decoration: none;
@@ -78,7 +148,7 @@
             font-size: 0.9rem;
             transition: background 0.2s;
         }
-        .btn-register:hover { background: #059669; color: #fff; text-decoration: none; }
+        .btn-register:hover { background: #4f46e5; color: #fff; text-decoration: none; }
 
         /* ===== CARRITO NAVBAR ===== */
         .cart-icon-wrap {
@@ -91,7 +161,7 @@
             border-radius: 0.5rem;
             transition: background 0.2s;
         }
-        .cart-icon-wrap:hover { background: #f0fdf4; text-decoration: none; }
+        .cart-icon-wrap:hover { background: #eef2ff; text-decoration: none; }
         .cart-icon-wrap svg {
             width: 26px;
             height: 26px;
@@ -101,12 +171,12 @@
             stroke-linecap: round;
             stroke-linejoin: round;
         }
-        .cart-icon-wrap:hover svg { stroke: #059669; }
+        .cart-icon-wrap:hover svg { stroke: #4f46e5; }
         .cart-count-badge {
             position: absolute;
             top: -2px;
             right: -2px;
-            background: #10b981;
+            background: #6366f1;
             color: #ffffff;
             font-size: 0.6rem;
             font-weight: 800;
@@ -140,11 +210,11 @@
             text-decoration: none;
             transition: background 0.2s;
         }
-        .user-info-btn:hover { background: #f0fdf4; text-decoration: none; }
+        .user-info-btn:hover { background: #eef2ff; text-decoration: none; }
         .user-avatar {
             width: 34px;
             height: 34px;
-            background: linear-gradient(135deg, #10b981, #059669);
+            background: linear-gradient(135deg, #6366f1, #4f46e5);
             color: #ffffff;
             border-radius: 50%;
             display: flex;
@@ -153,10 +223,10 @@
             font-size: 0.88rem;
             font-weight: 800;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(16,185,129,0.35);
+            box-shadow: 0 2px 6px rgba(79, 70, 229, 0.35);
         }
         .user-display-name {
-            color: #059669;
+            color: #4f46e5;
             font-weight: 700;
             font-size: 0.95rem;
             white-space: nowrap;
@@ -167,7 +237,7 @@
         .user-chevron {
             width: 14px;
             height: 14px;
-            stroke: #059669;
+            stroke: #4f46e5;
             fill: none;
             flex-shrink: 0;
             transition: transform 0.2s;
@@ -276,7 +346,7 @@
         .cart-item-img { width: 60px; height: 60px; border-radius: 0.5rem; object-fit: cover; background: #f1f5f9; }
         .cart-item-info { flex-grow: 1; }
         .cart-item-name { font-weight: 700; color: #334155; font-size: 0.95rem; margin-bottom: 0.25rem; }
-        .cart-item-price { color: #059669; font-weight: 700; font-size: 0.9rem; }
+        .cart-item-price { color: #4f46e5; font-weight: 700; font-size: 0.9rem; }
         
         .cart-item-actions {
             display: flex;
@@ -297,7 +367,7 @@
             font-weight: bold;
             color: #64748b;
         }
-        .qty-btn:hover { background: #f8fafc; color: #059669; border-color: #059669; }
+        .qty-btn:hover { background: #f8fafc; color: #4f46e5; border-color: #4f46e5; }
         .qty-input {
             width: 40px;
             text-align: center;
@@ -328,12 +398,12 @@
             margin-bottom: 1rem;
         }
         .cart-total-label { font-size: 1rem; font-weight: 700; color: #64748b; }
-        .cart-total-value { font-size: 1.4rem; font-weight: 800; color: #059669; }
+        .cart-total-value { font-size: 1.4rem; font-weight: 800; color: #4f46e5; }
         
         .checkout-btn {
             display: block;
             width: 100%;
-            background: #10b981;
+            background: #6366f1;
             color: white;
             text-align: center;
             padding: 0.85rem;
@@ -342,10 +412,58 @@
             text-decoration: none;
             transition: background 0.2s;
         }
-        .checkout-btn:hover { background: #059669; text-decoration: none; color: #fff; }
+        .checkout-btn:hover { background: #4f46e5; text-decoration: none; color: #fff; }
+
+        /* ===== FOOTER ===== */
+        .app-footer {
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+        .footer-brand {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #4f46e5;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-text { color: #64748b; font-size: 0.95rem; line-height: 1.6; }
+        .footer-title { font-weight: 700; color: #1e293b; margin-bottom: 1.25rem; font-size: 1rem; }
+        .footer-links { list-style: none; padding: 0; margin: 0; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: #64748b; text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+        .footer-links a:hover { color: #4f46e5; }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 3rem auto 0;
+            padding: 2rem 1.5rem 0;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+        }
 
         @media (max-width: 480px) {
             .cart-sidebar { width: 100%; right: -100%; }
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 
@@ -364,14 +482,30 @@
 
                 <!-- Brand / Logo -->
                 <a class="app-brand" href="{{ url('/') }}">
-                    <svg style="width:28px;height:28px;stroke:#059669;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24">
+                    <svg style="width:28px;height:28px;stroke:#4f46e5;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24">
                         <path d="M20 7a4 4 0 10-8 0M4 19h16M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6M15 19v-6a2 2 0 00-2-2h-2a2 2 0 00-2 2v6"/>
                     </svg>
-                    Miriam's Shop
+                    Alfredo's Shop
                 </a>
+
+                <!-- Centro: Buscador -->
+                <div class="header-search-wrap">
+                    <form action="{{ route('welcome') }}" method="GET">
+                        <svg class="header-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar productos..." class="header-search-input">
+                    </form>
+                </div>
 
                 <!-- Sección derecha — SIEMPRE VISIBLE -->
                 <div class="navbar-right">
+                    <nav class="nav-links">
+                        <a href="{{ url('/') }}" class="nav-link-item">Inicio</a>
+                        <a href="{{ route('welcome') }}" class="nav-link-item">Colecciones</a>
+                        <a href="#" class="nav-link-item">Nosotros</a>
+                        <a href="#" class="nav-link-item">Contacto</a>
+                    </nav>
 
                     @guest
                         {{-- Guest: Login y Register --}}
@@ -433,9 +567,60 @@
         </nav>
         {{-- ===== FIN NAVBAR ===== --}}
 
-        <main class="py-8">
+        <main class="py-4">
             @yield('content')
         </main>
+
+        <!-- ===== FOOTER ===== -->
+        <footer class="app-footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">
+                        <svg style="width:28px;height:28px;stroke:#4f46e5;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;" viewBox="0 0 24 24">
+                            <path d="M20 7a4 4 0 10-8 0M4 19h16M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6M15 19v-6a2 2 0 00-2-2h-2a2 2 0 00-2 2v6"/>
+                        </svg>
+                        Alfredo's Shop
+                    </div>
+                    <p class="footer-text">
+                        Ofreciendo los mejores productos con la mejor calidad y servicio desde 2024. Tu tienda de confianza para todo lo que necesites.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="footer-title">Tienda</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url('/') }}">Inicio</a></li>
+                        <li><a href="{{ route('welcome') }}">Colecciones</a></li>
+                        <li><a href="#">Nuevos Productos</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Soporte</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Ayuda y FAQ</a></li>
+                        <li><a href="#">Envíos</a></li>
+                        <li><a href="#">Devoluciones</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="footer-title">Legal</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Términos de Servicio</a></li>
+                        <li><a href="#">Política de Privacidad</a></li>
+                        <li><a href="#">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; {{ date('Y') }} Alfredo's Shop. Todos los derechos reservados.</p>
+                <div style="display:flex; gap:1.5rem;">
+                    <a href="#" style="color:inherit; text-decoration:none;">Instagram</a>
+                    <a href="#" style="color:inherit; text-decoration:none;">Facebook</a>
+                    <a href="#" style="color:inherit; text-decoration:none;">Twitter</a>
+                </div>
+            </div>
+        </footer>
 
         @auth
         <!-- ===== CARRITO SIDEBAR ===== -->

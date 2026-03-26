@@ -22,9 +22,17 @@ class ProductController extends Controller
      */
     public function index(Request $request)
     {
-        $products = Product::orderBy('id', 'desc')->paginate(8);
+        $search = $request->input('search');
 
-        return view("products.index", compact("products"));
+        $products = Product::query()
+            ->when($search, function ($query, $search) {
+                return $query->where('name', 'LIKE', "%{$search}%");
+            })
+            ->orderBy('id', 'desc')
+            ->paginate(8)
+            ->withQueryString();
+
+        return view("products.index", compact("products", "search"));
     }
 
     /**

@@ -21,17 +21,17 @@
         </div>
 
         @if($payment->method === 'bank_reference')
-            <div class="mt-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-amber-900">
+            <div class="mt-5 rounded-lg border border-blue-200 bg-blue-50 p-4 text-blue-900">
                 <p class="font-semibold">Instrucciones de pago bancario</p>
                 <p class="text-sm mt-1">Banco: Banco Demo</p>
                 <p class="text-sm">CLABE: 012345678901234567</p>
-                <p class="text-sm">Beneficiario: Miriam Shop</p>
+                <p class="text-sm">Beneficiario: Alfredo Shop</p>
                 <p class="text-sm">Usa la referencia exacta para identificar el pago.</p>
             </div>
         @endif
 
         <div class="mt-6">
-            <a href="{{ route('welcome') }}" class="inline-flex bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-lg px-4 py-2">
+            <a href="{{ route('welcome') }}" class="inline-flex bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-lg px-4 py-2">
                 Volver a la tienda
             </a>
         </div>

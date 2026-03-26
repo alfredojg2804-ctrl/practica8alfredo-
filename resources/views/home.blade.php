@@ -27,8 +27,8 @@
 
     .product-card:hover {
         transform: translateY(-8px);
-        border-color: #10b981;
-        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1);
+        border-color: #6366f1;
+        box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1);
     }
 
     .image-wrapper {
@@ -44,10 +44,10 @@
 
     .info-section { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
 
-    .price-tag { color: #10b981; font-size: 1.25rem; font-weight: 800; }
+    .price-tag { color: #6366f1; font-size: 1.25rem; font-weight: 800; }
 
     .btn-buy {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
         padding: 0.5rem 1rem;
         border-radius: 0.5rem;
@@ -57,7 +57,7 @@
         transition: all 0.2s;
     }
 
-    .btn-buy:hover { background: #059669; }
+    .btn-buy:hover { background: #4f46e5; }
 
     .search-container { max-width: 600px; margin: 0 auto 2rem; position: relative; }
 
@@ -73,7 +73,7 @@
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
-    .search-input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    .search-input:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
 
     .search-icon {
         position: absolute;
@@ -94,7 +94,7 @@
         text-decoration: none;
     }
 
-    .pagination .active span { background: #10b981; border-color: #10b981; color: #fff; }
+    .pagination .active span { background: #6366f1; border-color: #6366f1; color: #fff; }
 
     /* Cart button on product card */
     .btn-cart {
@@ -112,16 +112,16 @@
         cursor: pointer;
         box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         transition: all 0.2s ease;
-        color: #059669;
+        color: #4f46e5;
         z-index: 10;
     }
     .btn-cart:hover {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
         transform: scale(1.1);
     }
     .btn-cart.added {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
     }
 </style>
@@ -144,14 +144,14 @@
 
         @if(request('search'))
             <div class="flex justify-center mb-6">
-                <div class="bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-full flex items-center gap-3 shadow-sm">
-                    <span class="text-sm text-emerald-800">
+                <div class="bg-indigo-50 border border-indigo-100 px-4 py-2 rounded-full flex items-center gap-3 shadow-sm">
+                    <span class="text-sm text-indigo-800">
                         Resultados para "<span class="font-bold">{{ request('search') }}</span>" 
                         @if($products->total() > 0)
                             ({{ $products->total() }})
                         @endif
                     </span>
-                    <a href="{{ route('home') }}" class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-md hover:bg-emerald-700 transition no-underline">
+                    <a href="{{ route('home') }}" class="text-xs bg-indigo-600 text-white px-2 py-1 rounded-md hover:bg-indigo-700 transition no-underline">
                         Limpiar búsqueda
                     </a>
                 </div>
@@ -173,10 +173,14 @@
                 @foreach($products as $product)
                     <div class="product-card">
                         <div class="image-wrapper">
+                            {{-- Badge de Producto --}}
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-[10px] font-bold text-indigo-600 shadow-sm z-10">
+                                PRODUCTO
+                            </div>
                             @if($product->image)
                                 <img src="{{ asset('storage/' . $product->image) }}" alt="{{ $product->name }}" class="product-img">
                             @else
-                                <div class="flex items-center justify-center h-full text-slate-400 text-xs">SIN IMAGEN</div>
+                                <div class="flex items-center justify-center h-full text-slate-400 text-xs text-center p-4">SIN IMAGEN</div>
                             @endif
                             {{-- Cart button --}}
                             <button

@@ -28,13 +28,13 @@
                                 <p class="font-semibold text-slate-700">{{ $item['name'] }}</p>
                                 <p class="text-sm text-slate-500">Cantidad: {{ $item['quantity'] }}</p>
                             </div>
-                            <p class="font-bold text-emerald-600">${{ number_format($item['price'] * $item['quantity'], 2) }}</p>
+                            <p class="font-bold text-indigo-600">${{ number_format($item['price'] * $item['quantity'], 2) }}</p>
                         </div>
                     @endforeach
                 </div>
                 <div class="mt-4 pt-4 border-t flex justify-between items-center">
                     <p class="font-bold text-slate-700">Total</p>
-                    <p class="text-2xl font-extrabold text-emerald-600">${{ number_format($total, 2) }}</p>
+                    <p class="text-2xl font-extrabold text-indigo-600">${{ number_format($total, 2) }}</p>
                 </div>
             </div>
 
@@ -43,7 +43,7 @@
                 <form method="POST" action="{{ route('payments.process') }}" class="space-y-3">
                     @csrf
 
-                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-emerald-500">
+                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-indigo-500">
                         <input type="radio" name="payment_method" value="bank_reference" class="mt-1" checked>
                         <div>
                             <p class="font-semibold text-slate-700">Referencia bancaria</p>
@@ -51,7 +51,7 @@
                         </div>
                     </label>
 
-                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-emerald-500">
+                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-indigo-500">
                         <input type="radio" name="payment_method" value="stripe" class="mt-1">
                         <div>
                             <p class="font-semibold text-slate-700">Stripe</p>
@@ -59,7 +59,7 @@
                         </div>
                     </label>
 
-                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-emerald-500">
+                    <label class="flex gap-3 border border-slate-200 rounded-lg p-4 cursor-pointer hover:border-indigo-500">
                         <input type="radio" name="payment_method" value="paypal" class="mt-1">
                         <div>
                             <p class="font-semibold text-slate-700">PayPal</p>
@@ -67,7 +67,7 @@
                         </div>
                     </label>
 
-                    <button type="submit" class="w-full mt-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg py-3">
+                    <button type="submit" class="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg py-3">
                         Proceder al pago
                     </button>
                 </form>

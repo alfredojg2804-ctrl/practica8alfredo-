@@ -27,8 +27,8 @@
 
     .product-card:hover {
         transform: translateY(-8px);
-        border-color: #10b981;
-        box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.1);
+        border-color: #6366f1;
+        box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.1);
     }
 
     .image-wrapper {
@@ -44,10 +44,10 @@
 
     .info-section { padding: 1.25rem; flex-grow: 1; display: flex; flex-direction: column; }
 
-    .price-tag { color: #10b981; font-size: 1.25rem; font-weight: 800; }
+    .price-tag { color: #6366f1; font-size: 1.25rem; font-weight: 800; }
 
     .btn-buy {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
         padding: 0.5rem 1rem;
         border-radius: 0.5rem;
@@ -57,7 +57,7 @@
         transition: all 0.2s;
     }
 
-    .btn-buy:hover { background: #059669; }
+    .btn-buy:hover { background: #4f46e5; }
 
     .search-container { max-width: 600px; margin: 0 auto 2rem; position: relative; }
 
@@ -73,7 +73,7 @@
         box-shadow: 0 2px 4px rgba(0,0,0,0.05);
     }
 
-    .search-input:focus { border-color: #10b981; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+    .search-input:focus { border-color: #6366f1; box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1); }
 
     .search-icon {
         position: absolute;
@@ -94,7 +94,46 @@
         text-decoration: none;
     }
 
-    .pagination .active span { background: #10b981; border-color: #10b981; color: #fff; }
+    .pagination .active span { background: #6366f1; border-color: #6366f1; color: #fff; }
+
+    /* ===== HERO SECTION ===== */
+    .hero-banner {
+        background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+        border-radius: 2rem;
+        padding: 4rem 3rem;
+        margin-bottom: 4rem;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 20px 40px rgba(79, 70, 229, 0.15);
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 600px; }
+    .hero-title { font-size: 3.5rem; font-weight: 900; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero-subtitle { font-size: 1.25rem; opacity: 0.9; margin-bottom: 2.5rem; line-height: 1.6; }
+    .hero-btn {
+        background: white;
+        color: #4f46e5;
+        padding: 1rem 2rem;
+        border-radius: 9999px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        display: inline-block;
+    }
+    .hero-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.1); color: #4338ca; }
+    
+    .hero-shape {
+        position: absolute;
+        top: -10%;
+        right: -10%;
+        width: 60%;
+        height: 120%;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        z-index: 1;
+    }
 
     /* Cart button on product card */
     .btn-cart {
@@ -112,16 +151,16 @@
         cursor: pointer;
         box-shadow: 0 2px 8px rgba(0,0,0,0.15);
         transition: all 0.2s ease;
-        color: #059669;
+        color: #4f46e5;
         z-index: 10;
     }
     .btn-cart:hover {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
         transform: scale(1.1);
     }
     .btn-cart.added {
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
     }
     /* Auth modal overlay */
@@ -149,7 +188,7 @@
     .auth-modal-desc { color: #64748b; font-size: 0.9rem; margin-bottom: 1.5rem; }
     .auth-modal-btn-login {
         display: inline-block;
-        background: #10b981;
+        background: #6366f1;
         color: #fff;
         padding: 0.6rem 1.5rem;
         border-radius: 9999px;
@@ -158,18 +197,18 @@
         margin-right: 0.5rem;
         transition: background 0.2s;
     }
-    .auth-modal-btn-login:hover { background: #059669; color: #fff; }
+    .auth-modal-btn-login:hover { background: #4f46e5; color: #fff; }
     .auth-modal-btn-register {
         display: inline-block;
-        border: 2px solid #10b981;
-        color: #10b981;
+        border: 2px solid #6366f1;
+        color: #6366f1;
         padding: 0.6rem 1.5rem;
         border-radius: 9999px;
         font-weight: 700;
         text-decoration: none;
         transition: all 0.2s;
     }
-    .auth-modal-btn-register:hover { background: #10b981; color: #fff; }
+    .auth-modal-btn-register:hover { background: #6366f1; color: #fff; }
     .auth-modal-close {
         display: block;
         margin-top: 1rem;
@@ -184,31 +223,35 @@
 
 <div class="row justify-content-center">
     <div class="col-md-11">
-        <div class="text-center mb-6">
-            <h2 class="text-3xl font-bold text-slate-800">Nuestros Productos</h2>
-            <p class="text-slate-500">Explora lo mejor de nuestra tienda</p>
+        
+        <!-- ===== HERO SECTION ===== -->
+        <div class="hero-banner">
+            <div class="hero-content">
+                <h1 class="hero-title">Alfredo's <br> Premium Collection</h1>
+                <p class="hero-subtitle">Descubre una selección exclusiva de productos diseñados para elevar tu estilo de vida. Calidad garantizada en cada detalle.</p>
+                <a href="#productos" class="hero-btn">Explorar Ahora</a>
+            </div>
+            <div class="hero-shape"></div>
         </div>
 
-        <form action="{{ route('welcome') }}" method="GET" class="search-container mb-4">
-            <div class="relative">
-                <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar productos..." class="search-input">
-            </div>
-        </form>
+        <div id="productos" class="text-center mb-10">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-2">Nuestros Productos</h2>
+            <p class="text-slate-500 text-lg">Explora lo mejor de nuestra tienda</p>
+        </div>
 
         @if(request('search'))
-            <div class="flex justify-center mb-6">
-                <div class="bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-full flex items-center gap-3 shadow-sm">
-                    <span class="text-sm text-emerald-800">
-                        Resultados para "<span class="font-bold">{{ request('search') }}</span>" 
-                        @if($products->total() > 0)
-                            ({{ $products->total() }})
-                        @endif
+            <div class="flex justify-center mb-8">
+                <div class="bg-indigo-50 border border-indigo-100 px-6 py-3 rounded-full flex items-center gap-4 shadow-sm">
+                    <span class="text-indigo-800">
+                        Mostrando resultados para "<span class="font-bold text-indigo-900">{{ request('search') }}</span>" 
+                        <span class="ml-2 px-2 py-0.5 bg-indigo-200 text-indigo-800 text-xs font-bold rounded-md">
+                            {{ $products->total() }} encontrado(s)
+                        </span>
                     </span>
-                    <a href="{{ route('welcome') }}" class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-md hover:bg-emerald-700 transition no-underline">
-                        Limpiar búsqueda
+                    <a href="{{ route('welcome') }}" class="text-indigo-500 hover:text-indigo-700 transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="6 18L18 6M6 6l12 12"></path>
+                        </svg>
                     </a>
                 </div>
             </div>
@@ -236,6 +279,10 @@
                     @endphp
                     <div class="product-card">
                         <div class="image-wrapper">
+                            {{-- Badge de Nuevo --}}
+                            <div class="absolute top-3 left-3 bg-white/90 backdrop-blur px-2 py-1 rounded-md text-[10px] font-bold text-indigo-600 shadow-sm z-10">
+                                NUEVO
+                            </div>
                             @if($img)
                                 <img src="{{ asset('storage/' . $img) }}" alt="{{ $nombre }}" class="product-img">
                             @else
